@@ -1,6 +1,6 @@
 ---
 title: Pepparkakor
-description: ''
+description: Nejlikor, ingefära och kanel kan bytas ut mot samma mängd pepparkakskrydda (3 g för 14 hg pepparkakor).
 tools: Kavel, bakbord, hushållsassistent underlättar
 hidden: false
 category: Bakning
@@ -71,4 +71,3 @@ timeactive:
   minutesactive: 30
 tags: []
 ---
-
