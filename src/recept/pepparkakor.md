@@ -52,7 +52,7 @@ instructions:
       partinstructionsname: Degen
       partinstructionslist:
         - instruction: Blanda alla ingredienser förutom vetemjölet i en kastrull
-        - instruction: Koka upp på medelvärme och låt svalna
+        - instruction: Koka upp på medelvärme och låt svalna, exempelvis utomhus
         - instruction: Tillsätt vetemjölet. Här underlättar en hushållsassistent.
         - instruction: Ställ degen i kylskåpet och vänta till nästa dag.
   - partinstructions:
