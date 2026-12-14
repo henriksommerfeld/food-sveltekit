@@ -68,7 +68,7 @@ instructions:
       partinstructionsname: Gör så här
       partinstructionslist:
         - instruction: Börja med marinaden. Blanda soja, sesamolja, saften från limen, chilipulver, ingefärapulver, risvinäger och honung i en skål. Lägg ned de tinade laxbitarna i marinaden, ös över och låt stå i ca 15-30 min i kylskåp. Om du även tänkt laga ugnsbakad spetskål till, så passar det bra att pensla den med samma marinad.
-        - instruction: Lägg in laxen i Air Fryern i 13 minuter på 185 grader.
+        - instruction: Lägg in laxen i Air Fryern i 1 minuter på 185 grader.
         - instruction: Koka under tiden riset i kokosmjölken och vattnet (tillsätt också en nypa salt).
         - instruction: Om du även lagar spetskål som tillbehör, ska den under tiden också bakas i ugnen (uppskuren och penslad med marinad) på 200 grader i ca. 10-15 min, tills den får lite färg på ytan och mjuknar.
 timepassive:
@@ -77,7 +77,7 @@ timepassive:
   minutespassive: 30
 timeactive:
   hoursactive: 0
-  minutesactive: 13
+  minutesactive: 15
 tags:
   - lax
   - airfryer
@@ -88,6 +88,6 @@ tags:
   - spetskål
   - fisk
   - kokos
-url: ''
 templateKey: recept
+url: ''
 ---
