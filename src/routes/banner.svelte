@@ -1,8 +1,13 @@
 <script lang="ts">
   import HomeLink from './home-link.svelte'
 
-  export let imagePath: string
-  export let renderHomeLink = true
+  interface Props {
+    imagePath: string
+    renderHomeLink?: boolean
+    children?: import('svelte').Snippet
+  }
+
+  let { imagePath, renderHomeLink = true, children }: Props = $props()
 </script>
 
 <div class="banner" style="--image: url({imagePath})">
@@ -11,7 +16,7 @@
   {/if}
   <div class="banner-dark-overlay">
     <div class="banner-width-constrainer">
-      <slot />
+      {@render children?.()}
     </div>
   </div>
 </div>

@@ -1,7 +1,11 @@
 <script lang="ts">
   import EditSvg from '/src/assets/edit-filled.svg'
 
-  export let editLink: string
+  interface Props {
+    editLink: string
+  }
+
+  let { editLink }: Props = $props()
 </script>
 
 <footer>

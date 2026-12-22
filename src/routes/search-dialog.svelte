@@ -8,18 +8,27 @@
   import type { RecipeSearchResult } from '#lib/search.ts'
   import { searchBanner } from '#lib/banner.ts'
 
-  export let results = new Array<RecipeSearchResult>()
-  export let searchTerm = ''
-  export let termForResults = ''
-  export let onSubmit: () => Promise<void> | void
-  export const show = () => dialog.showModal()
-  let dialog: HTMLDialogElement
+  interface Props {
+    results?: RecipeSearchResult[]
+    searchTerm?: string
+    termForResults?: string
+    onSubmit: () => Promise<void> | void
+  }
+
+  let {
+    results = new Array<RecipeSearchResult>(),
+    searchTerm = $bindable(''),
+    termForResults = '',
+    onSubmit
+  }: Props = $props()
+  export const show = () => dialog?.showModal()
+  let dialog = $state<HTMLDialogElement>()
 </script>
 
-<dialog bind:this={dialog} on:close={() => (searchTerm = '')}>
+<dialog bind:this={dialog} onclose={() => (searchTerm = '')}>
   <BannerMainContainer>
     <ImageBanner banner={searchBanner} renderHomeLink={false}>
-      <button class="close" aria-label="Stäng sökresultatet" on:click={() => dialog.close()}>
+      <button class="close" aria-label="Stäng sökresultatet" onclick={() => dialog?.close()}>
         <img src={CloseSvg} alt="Stäng sökresultatet" />
       </button>
       <BannerHeader>

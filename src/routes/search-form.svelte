@@ -4,25 +4,30 @@
   import { colors, tailwindColors } from '#lib/colors.ts'
   import { transparentizeHex } from '#lib/color-conversions.ts'
 
-  export let onSubmit: () => Promise<void> | void
-  export let searchTerm = ''
-  $: hasFocus = false
-  $: borderColor = hasFocus ? colors.white : tailwindColors.gray100
-  $: backgroundColor = transparentizeHex(colors.white, hasFocus ? 0.7 : 0.6)
+  interface Props {
+    onSubmit: () => Promise<void> | void
+    searchTerm?: string
+  }
+
+  let { onSubmit, searchTerm = $bindable('') }: Props = $props()
+  let hasFocus = $state(false)
+
+  let borderColor = $derived(hasFocus ? colors.white : tailwindColors.gray100)
+  let backgroundColor = $derived(transparentizeHex(colors.white, hasFocus ? 0.7 : 0.6))
 </script>
 
 <search>
   <form
     class="searchbox"
     style="--border-color: {borderColor};--background-color: {backgroundColor}"
-    on:submit={onSubmit}
+    onsubmit={onSubmit}
   >
     <input
       type="search"
       aria-label="Ange dina sökord här..."
       placeholder="Ange dina sökord här..."
-      on:focus={() => (hasFocus = true)}
-      on:blur={() => (hasFocus = false)}
+      onfocus={() => (hasFocus = true)}
+      onblur={() => (hasFocus = false)}
       bind:value={searchTerm}
     />
     <button type="submit">

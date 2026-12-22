@@ -4,10 +4,11 @@
   import type { RecipeSearchResult } from '#lib/search.ts'
   import { searchAgainstIndex } from '#lib/search.ts'
 
-  $: searchTerm = ''
-  $: results = new Array<RecipeSearchResult>()
-  let termForResults = ''
-  let showDialog: () => Promise<void> | void
+  let searchTerm = $state('')
+
+  let results = $state(new Array<RecipeSearchResult>())
+  let termForResults = $state('')
+  let searchDialog = $state<ReturnType<typeof SearchDialog>>()
 
   const doSearch = async () => {
     results = await searchAgainstIndex(searchTerm)
@@ -17,15 +18,15 @@
 
 <SearchForm
   onSubmit={() => {
-    showDialog()
+    searchDialog?.show()
     doSearch()
   }}
   bind:searchTerm
 />
 <SearchDialog
-  bind:show={showDialog}
+  bind:this={searchDialog}
   {results}
   bind:searchTerm
-  bind:termForResults
+  {termForResults}
   onSubmit={() => doSearch()}
 />

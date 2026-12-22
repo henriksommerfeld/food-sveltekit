@@ -21,7 +21,7 @@
   const imagePath = '/src/assets/404.jpg'
   const lqipUrl = urlSchema.parse(lqipImages[imagePath])
   const webpUrl = urlSchema.parse(images[imagePath])
-  $: image = lqipUrl
+  let image = $state(lqipUrl)
 
   onMount(() => {
     const img = new Image()

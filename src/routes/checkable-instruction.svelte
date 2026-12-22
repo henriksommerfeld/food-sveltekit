@@ -3,19 +3,25 @@
   import { transparentizeHex } from '#lib/color-conversions.ts'
   import RichText from '#lib/rich-text.svelte'
 
-  export let instruction: string
-  export let isChecked = false
-  export let onToggle: () => void
+  interface Props {
+    instruction: string
+    isChecked?: boolean
+    onToggle: () => void
+  }
+
+  let { instruction, isChecked = false, onToggle }: Props = $props()
   // TODO: maybe replace without ts function transparentizeHex
-  $: boxshadowColor = isChecked
-    ? transparentizeHex(tailwindColors.teal500, 0.2)
-    : transparentizeHex(tailwindColors.gray400, 0.3)
-  $: focusCheckboxShadowColor = transparentizeHex(tailwindColors.teal400, 0.5)
+  let boxshadowColor = $derived(
+    isChecked
+      ? transparentizeHex(tailwindColors.teal500, 0.2)
+      : transparentizeHex(tailwindColors.gray400, 0.3)
+  )
+  let focusCheckboxShadowColor = $derived(transparentizeHex(tailwindColors.teal400, 0.5))
 </script>
 
-<li class:checked={isChecked}>
+<li class={{ checked: isChecked }}>
   <label>
-    <input type="checkbox" checked={isChecked} on:change={onToggle} />
+    <input type="checkbox" checked={isChecked} onchange={onToggle} />
     <span
       style="--boxShadowColor: {boxshadowColor}; --focusBoxShadowColor: {focusCheckboxShadowColor} --checked: {isChecked}"
     ></span>

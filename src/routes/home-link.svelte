@@ -4,7 +4,7 @@
   const isStartPage = $derived(page.url.pathname === '/')
 </script>
 
-<a href="/" class:active={isStartPage} title="Till startsidan">
+<a href="/" class={{ active: isStartPage }} title="Till startsidan">
   <img src={HomeIcon} alt="Startsida" />
 </a>
 

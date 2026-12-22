@@ -3,9 +3,13 @@
   import type { RecipeFrontmatter } from '#lib/types.ts'
   import { servingsUnitFormatted } from '#lib/servings.ts'
 
-  export let recipe: RecipeFrontmatter
-  export let servings = recipe.servings
-  const showIngredientsHeading = recipe.ingredients.ingredientsGroup.length > 1
+  interface Props {
+    recipe: RecipeFrontmatter
+  }
+
+  let { recipe }: Props = $props()
+  let servings = $derived(recipe.servings)
+  const showIngredientsHeading = $derived(recipe.ingredients.ingredientsGroup.length > 1)
 
   function decreaseServings() {
     if (servings < 2) return
@@ -20,7 +24,7 @@
 <section>
   <h2>Ingredienser</h2>
   <div class="servings-adjuster">
-    <button on:click={decreaseServings}>
+    <button onclick={decreaseServings}>
       <img
         src={`/img/subtract.svg`}
         alt={`Minska antalet ${recipe.servingslabel} för beräkning av ingredienser`}
@@ -28,7 +32,7 @@
     </button>
     {servings}
     {servingsUnitFormatted(servings, recipe.servingslabel)}
-    <button on:click={increaseServings}>
+    <button onclick={increaseServings}>
       <img
         src={`/img/add.svg`}
         alt={`Öka antalet ${recipe.servingslabel} för beräkning av ingredienser`}

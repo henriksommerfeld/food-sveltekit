@@ -2,9 +2,13 @@
   import Image from './image.svelte'
   import type { ImageType } from '#lib/image.ts'
 
-  export let href: string
-  export let title: string
-  export let image: ImageType
+  interface Props {
+    href: string
+    title: string
+    image: ImageType
+  }
+
+  let { href, title, image }: Props = $props()
 </script>
 
 <li>

@@ -1,9 +1,13 @@
 <script lang="ts">
   import { parseLinks } from './inline-links'
 
-  export let text: string
+  interface Props {
+    text: string
+  }
 
-  $: parts = parseLinks(text)
+  let { text }: Props = $props()
+
+  let parts = $derived(parseLinks(text))
 </script>
 
 {#each parts as part}{#if part.type === 'link'}<a

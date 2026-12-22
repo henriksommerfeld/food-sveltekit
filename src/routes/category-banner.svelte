@@ -5,9 +5,13 @@
   import type { NavLink } from '#lib/constants.ts'
   import type { BannerImage } from '#lib/banner.ts'
 
-  export let category: NavLink
-  export let banner: BannerImage
-  export let recipeCount: number
+  interface Props {
+    category: NavLink
+    banner: BannerImage
+    recipeCount: number
+  }
+
+  let { category, banner, recipeCount }: Props = $props()
 </script>
 
 <ImageBanner {banner}>

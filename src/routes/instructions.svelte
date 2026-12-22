@@ -4,12 +4,16 @@
   import { loadChecked, saveChecked } from '#lib/checked-instructions.ts'
   import CheckableInstruction from './checkable-instruction.svelte'
 
-  export let instructions: Recipe['instructions']
-  export let slug: string
-  const instructionsCount = instructions?.instructionsGroup?.length || 0
-  const showHeading = instructionsCount > 1
+  interface Props {
+    instructions: Recipe['instructions']
+    slug: string
+  }
 
-  let checked = new Set<string>()
+  let { instructions, slug }: Props = $props()
+  const instructionsCount = $derived(instructions?.instructionsGroup?.length || 0)
+  const showHeading = $derived(instructionsCount > 1)
+
+  let checked = $state(new Set<string>())
   onMount(() => (checked = loadChecked(slug)))
 
   const toggle = (id: string) => {
@@ -27,7 +31,7 @@
       {#if showHeading}<h3>{group.name}</h3>{/if}
       <ol>
         {#each group.instructions as instruction, instructionIndex}
-          {@const id = `${groupIndex}-${instructionIndex}`}
+          {const id = $derived(`${groupIndex}-${instructionIndex}`)}
           <CheckableInstruction
             {instruction}
             isChecked={checked.has(id)}

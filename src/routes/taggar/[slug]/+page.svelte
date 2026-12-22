@@ -11,8 +11,12 @@
   import type { PageData } from './$types'
   import { startpageBanner } from '#lib/banner.ts'
 
-  export let data: PageData
-  const { tag, recipes } = data
+  interface Props {
+    data: PageData
+  }
+
+  let { data }: Props = $props()
+  const { tag, recipes } = $derived(data)
 </script>
 
 <svelte:head>

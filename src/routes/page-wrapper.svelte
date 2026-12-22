@@ -1,12 +1,17 @@
 <script lang="ts">
   import Footer from './footer.svelte'
 
-  export let editLink = '/admin'
+  interface Props {
+    editLink?: string
+    children?: import('svelte').Snippet
+  }
+
+  let { editLink = '/admin', children }: Props = $props()
 </script>
 
 <div class="page">
   <div class="body">
-    <slot />
+    {@render children?.()}
   </div>
   <Footer {editLink} />
 </div>

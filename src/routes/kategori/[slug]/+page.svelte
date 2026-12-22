@@ -6,8 +6,12 @@
   import PageWrapper from '../../page-wrapper.svelte'
   import type { PageData } from './$types'
 
-  export let data: PageData
-  const recipes = data.recipes
+  interface Props {
+    data: PageData
+  }
+
+  let { data }: Props = $props()
+  const recipes = $derived(data.recipes)
 </script>
 
 <svelte:head>

@@ -1,6 +1,11 @@
 <script lang="ts">
   import '../app.css'
   import '../typography.css'
+  interface Props {
+    children?: import('svelte').Snippet
+  }
+
+  let { children }: Props = $props()
 
   const cssClass = 'keyboard-navigation'
 
@@ -15,9 +20,9 @@
   }
 </script>
 
-<svelte:window on:keydown={keyDownHandler} on:click={clickHandler} />
+<svelte:window onkeydown={keyDownHandler} onclick={clickHandler} />
 
 <svelte:head>
   <script async src="/sw.js"></script>
 </svelte:head>
-<slot />
+{@render children?.()}

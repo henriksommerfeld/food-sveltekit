@@ -1,24 +1,26 @@
 <script lang="ts">
   import Banner from './banner.svelte'
-  import { onMount } from 'svelte'
   import type { BannerImage } from '#lib/banner.ts'
 
-  export let banner: BannerImage
-  export let renderHomeLink = true
+  interface Props {
+    banner: BannerImage
+    renderHomeLink?: boolean
+    children?: import('svelte').Snippet
+  }
 
-  const lqipUrl = banner.lqip
-  const webpUrl = banner.src
-  $: image = lqipUrl
+  let { banner, renderHomeLink = true, children }: Props = $props()
 
-  onMount(() => {
+  let loadedSrc = $state<string>()
+  const image = $derived(loadedSrc === banner.src ? banner.src : banner.lqip)
+
+  $effect(() => {
+    const src = banner.src
     const img = new Image()
-    img.onload = function () {
-      image = webpUrl
-    }
-    img.src = webpUrl
+    img.onload = () => (loadedSrc = src)
+    img.src = src
   })
 </script>
 
 <Banner imagePath={image} {renderHomeLink}>
-  <slot />
+  {@render children?.()}
 </Banner>

@@ -1,10 +1,14 @@
 <script lang="ts">
-  export let src: string
-  export let srcset: string
-  export let width: number
-  export let height: number
-  export let lqip: string
-  export let alt: string
+  interface Props {
+    src: string
+    srcset: string
+    width: number
+    height: number
+    lqip: string
+    alt: string
+  }
+
+  let { src, srcset, width, height, lqip, alt }: Props = $props()
 </script>
 
 <img

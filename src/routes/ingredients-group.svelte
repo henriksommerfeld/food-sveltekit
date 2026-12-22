@@ -2,10 +2,14 @@
   import type { IngredientsGroup } from '#lib/types.ts'
   import Ingredient from './ingredient.svelte'
 
-  export let group: IngredientsGroup
-  export let showIngredientsHeading: boolean
-  export let defaultServings: number
-  export let servings: number
+  interface Props {
+    group: IngredientsGroup
+    showIngredientsHeading: boolean
+    defaultServings: number
+    servings: number
+  }
+
+  let { group, showIngredientsHeading, defaultServings, servings }: Props = $props()
 </script>
 
 {#if group.ingredients.length > 0}

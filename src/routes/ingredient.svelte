@@ -3,12 +3,16 @@
   import RichText from '#lib/rich-text.svelte'
   import { formattedQuantity, getQuantity } from '../ingredients-calculations'
 
-  export let ingredient: Ingredient
-  export let defaultServings: number
-  export let servings: number
+  interface Props {
+    ingredient: Ingredient
+    defaultServings: number
+    servings: number
+  }
 
-  $: calculatedIngredient = getQuantity(ingredient, defaultServings, servings)
-  $: formattedIngredient = formattedQuantity(calculatedIngredient)
+  let { ingredient, defaultServings, servings }: Props = $props()
+
+  let calculatedIngredient = $derived(getQuantity(ingredient, defaultServings, servings))
+  let formattedIngredient = $derived(formattedQuantity(calculatedIngredient))
 </script>
 
 {#if formattedIngredient}

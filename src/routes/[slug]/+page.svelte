@@ -11,10 +11,14 @@
   import { formatDuration } from '#lib/time.ts'
   import { servingsUnitFormatted } from '#lib/servings.ts'
 
-  export let data: PageData
-  export const { recipe, tags, image, banner } = data
+  interface Props {
+    data: PageData
+  }
 
-  const title = `${recipe.title} | ${recipe.category}`
+  let { data }: Props = $props()
+  const { recipe, tags, image, banner } = $derived(data)
+
+  const title = $derived(`${recipe.title} | ${recipe.category}`)
 </script>
 
 <svelte:head>
@@ -93,7 +97,7 @@
               />
             </div>
             <div class="prose" data-sveltekit-reload>
-              <svelte:component this={recipe.content} />
+              <recipe.content />
             </div>
           </div>
         </div>
@@ -101,7 +105,7 @@
           <div class="tags">
             <span></span>
             {#each recipe.tags as tag, index}
-              {@const slug = tags.find(t => equalsIgnoreCase(t.name, tag))?.slug}
+              {const slug = $derived(tags.find(t => equalsIgnoreCase(t.name, tag))?.slug)}
               {#if slug}
                 <a href={`/taggar/${slug}`}>{tag}</a>{#if index + 1 < recipe.tags.length}, &nbsp{/if}
               {/if}
