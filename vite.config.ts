@@ -7,14 +7,13 @@ import { imagetools } from 'vite-imagetools'
 
 export default defineConfig({
   plugins: [
+    mdsvex({
+      extensions: ['.md'],
+      smart_punctuation: true
+    }),
     sveltekit({
       extensions: ['.svelte', '.md'],
-      preprocess: [
-        mdsvex({
-          extensions: ['.md']
-        }),
-        vitePreprocess()
-      ],
+      preprocess: [vitePreprocess()],
       adapter: adapter({
         // default options are shown. On some platforms
         // these options are set automatically — see below

@@ -7,8 +7,8 @@
 <footer>
   <a href={editLink} target="_blank" rel="external noopener noreferrer" title="Redigera sidan">
     <img src={EditSvg} alt="Redigera sidan" />
-    Redigera</a
-  >
+    Redigera
+  </a>
 </footer>
 
 <style>

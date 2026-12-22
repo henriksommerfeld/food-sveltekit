@@ -13,9 +13,9 @@
   onMount(() => (checked = loadChecked(slug)))
 
   const toggle = (id: string) => {
+    checked = new Set(checked)
     if (checked.has(id)) checked.delete(id)
     else checked.add(id)
-    checked = checked
     saveChecked(slug, checked)
   }
 </script>
