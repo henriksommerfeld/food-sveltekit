@@ -1,6 +1,4 @@
 ---
-templateKey: recept
-url: '/janssons-frestelse'
 title: Janssons frestelse
 description: Klassisk jul- och påskmat. Stulet från Stefan Ekengren.
 tools: Ugn, ugnsform och matberedare
@@ -14,7 +12,7 @@ ingredients:
       partingredientsname: Frestelsen
       partingredientslist:
         - ingredient:
-            ingredientamount: 800
+            ingredientamount: 1000
             unit: g
             ingredientname: fast potatis
         - ingredient:
@@ -73,4 +71,7 @@ timepassive:
 timeactive:
   hoursactive: 0
   minutesactive: 30
+tags: []
+templateKey: recept
+url: /janssons-frestelse
 ---
