@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte'
   import Image from '../image.svelte'
   import ImageBanner from '../image-banner.svelte'
   import Ingredients from '../ingredients.svelte'
@@ -8,6 +9,7 @@
   import Searchbox from '../searchbox.svelte'
   import type { PageData } from './$types'
   import { equalsIgnoreCase } from '#lib/compare.ts'
+  import { loadProgress, saveProgress, type RecipeProgress } from '#lib/recipe-progress.ts'
   import { formatDuration } from '#lib/time.ts'
   import { servingsUnitFormatted } from '#lib/servings.ts'
 
@@ -19,6 +21,32 @@
   const { recipe, tags, image, banner } = $derived(data)
 
   const title = $derived(`${recipe.title} | ${recipe.category}`)
+
+  let progress = $state<RecipeProgress>({ checked: new Set() })
+  const servings = $derived(progress.servings ?? recipe.servings)
+  const canReset = $derived(progress.checked.size > 0 || servings !== recipe.servings)
+  onMount(() => (progress = loadProgress(recipe.slug)))
+
+  function updateProgress(updated: RecipeProgress) {
+    progress = updated
+    saveProgress(recipe.slug, updated)
+  }
+
+  function changeServings(value: number) {
+    updateProgress({
+      checked: progress.checked,
+      servings: value === recipe.servings ? undefined : value
+    })
+  }
+
+  function toggleInstruction(id: string) {
+    const checked = new Set(progress.checked)
+    if (checked.has(id)) checked.delete(id)
+    else checked.add(id)
+    updateProgress({ checked, servings: progress.servings })
+  }
+
+  const reset = () => updateProgress({ checked: new Set() })
 </script>
 
 <svelte:head>
@@ -83,9 +111,19 @@
           </div>
         </section>
         <div class="columns">
-          <Ingredients {recipe} />
+          <Ingredients
+            {recipe}
+            {servings}
+            {canReset}
+            onServingsChange={changeServings}
+            onReset={reset}
+          />
           <div>
-            <Instructions instructions={recipe.instructions} slug={recipe.slug} />
+            <Instructions
+              instructions={recipe.instructions}
+              checked={progress.checked}
+              onToggle={toggleInstruction}
+            />
             <div class="featured-thumbnail">
               <Image
                 src={image.src}
