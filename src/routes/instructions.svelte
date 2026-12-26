@@ -1,27 +1,16 @@
 <script lang="ts">
-  import { onMount } from 'svelte'
   import type { Recipe } from '#lib/types.ts'
-  import { loadChecked, saveChecked } from '#lib/checked-instructions.ts'
   import CheckableInstruction from './checkable-instruction.svelte'
 
   interface Props {
     instructions: Recipe['instructions']
-    slug: string
+    checked: Set<string>
+    onToggle: (id: string) => void
   }
 
-  let { instructions, slug }: Props = $props()
+  let { instructions, checked, onToggle }: Props = $props()
   const instructionsCount = $derived(instructions?.instructionsGroup?.length || 0)
   const showHeading = $derived(instructionsCount > 1)
-
-  let checked = $state(new Set<string>())
-  onMount(() => (checked = loadChecked(slug)))
-
-  const toggle = (id: string) => {
-    checked = new Set(checked)
-    if (checked.has(id)) checked.delete(id)
-    else checked.add(id)
-    saveChecked(slug, checked)
-  }
 </script>
 
 {#if instructionsCount > 0}
@@ -35,7 +24,7 @@
           <CheckableInstruction
             {instruction}
             isChecked={checked.has(id)}
-            onToggle={() => toggle(id)}
+            onToggle={() => onToggle(id)}
           />
         {/each}
       </ol>

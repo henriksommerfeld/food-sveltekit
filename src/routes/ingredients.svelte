@@ -5,24 +5,38 @@
 
   interface Props {
     recipe: RecipeFrontmatter
+    servings: number
+    canReset: boolean
+    onServingsChange: (servings: number) => void
+    onReset: () => void
   }
 
-  let { recipe }: Props = $props()
-  let servings = $derived(recipe.servings)
+  let { recipe, servings, canReset, onServingsChange, onReset }: Props = $props()
   const showIngredientsHeading = $derived(recipe.ingredients.ingredientsGroup.length > 1)
 
   function decreaseServings() {
     if (servings < 2) return
-    servings--
+    onServingsChange(servings - 1)
   }
 
   function increaseServings() {
-    servings++
+    onServingsChange(servings + 1)
   }
 </script>
 
 <section>
-  <h2>Ingredienser</h2>
+  <div class="heading">
+    <h2>Ingredienser</h2>
+    {#if canReset}
+      <button
+        class="reset"
+        onclick={onReset}
+        aria-label={`Nollställ antal ${recipe.servingslabel} och avbockade steg`}
+      >
+        Nollställ
+      </button>
+    {/if}
+  </div>
   <div class="servings-adjuster">
     <button onclick={decreaseServings}>
       <img
@@ -53,6 +67,12 @@
   section {
     margin-bottom: var(--spacing-section);
   }
+  .heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--spacing-half);
+  }
   .servings-adjuster {
     display: flex;
     justify-content: space-between;
@@ -69,5 +89,9 @@
     display: flex;
     cursor: pointer;
     touch-action: manipulation;
+  }
+  .reset {
+    color: var(--lighter-text-for-white-background);
+    text-decoration: underline;
   }
 </style>
